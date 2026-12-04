@@ -32,17 +32,17 @@ const veto = computed(() => format.calculatePercent(props.tally?.no_with_veto, t
 
 <template>
   <div class="progress rounded-[3px] h-6 text-xs flex items-center">
-    <div class="h-6 bg-yes flex items-center pl-2 text-white overflow-hidden" :style="`width: ${yes}`" :title="yes">
+    <div class="h-6 bg-yes flex items-center justify-center whitespace-nowrap text-white overflow-hidden" :style="`width: ${yes}`" :title="yes">
       {{ yes }}
     </div>
-    <div class="h-6 bg-no flex items-center text-white overflow-hidden" :style="`width: ${no}`" :title="no">
+    <div class="h-6 bg-no flex items-center justify-center whitespace-nowrap text-white overflow-hidden" :style="`width: ${no}`" :title="no">
       {{ no }}
     </div>
-    <div class="h-6 bg-[#B71C1C] flex items-center text-white overflow-hidden" :style="`width: ${veto};`" :title="veto">
+    <div class="h-6 bg-[#B71C1C] flex items-center justify-center whitespace-nowrap text-white overflow-hidden" :style="`width: ${veto};`" :title="veto">
       {{ veto }}
     </div>
     <div
-      class="h-6 bg-secondary flex items-center text-white overflow-hidden"
+      class="h-6 bg-secondary flex items-center justify-center whitespace-nowrap text-white overflow-hidden"
       :style="`width: ${abstain}`"
       :title="abstain"
     >
