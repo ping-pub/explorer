@@ -5,6 +5,7 @@ import { computed, type PropType } from 'vue';
 
 const props = defineProps({
   tally: { type: Object as PropType<Tally> },
+  status: { type: String },
   pool: {
     type: Object as PropType<{
       not_bonded_tokens: string;
@@ -12,7 +13,16 @@ const props = defineProps({
     }>,
   },
 });
-const total = computed(() => props.pool?.bonded_tokens);
+// While voting is open the bar shows turnout against today's bonded stake.
+// A closed proposal is scaled to the votes it received instead: the chain
+// keeps no record of bonded stake when voting ended, and today's (much
+// larger) bonded total would shrink old bars toward nothing.
+const total = computed(() => {
+  if (props.status === 'PROPOSAL_STATUS_VOTING_PERIOD') return props.pool?.bonded_tokens;
+  const t = props.tally;
+  const cast = [t?.yes, t?.no, t?.abstain, t?.no_with_veto].reduce((sum, v) => sum + Number(v || 0), 0);
+  return cast > 0 ? cast : props.pool?.bonded_tokens;
+});
 const format = useFormatter();
 const yes = computed(() => format.calculatePercent(props.tally?.yes, total.value));
 const no = computed(() => format.calculatePercent(props.tally?.no, total.value));

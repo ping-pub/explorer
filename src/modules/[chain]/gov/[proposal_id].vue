@@ -226,13 +226,17 @@ const processList = ref([
 
 // Update processList when percentage values change
 watchEffect(() => {
+  // Turnout is measured against today's bonded stake, which is only
+  // meaningful while voting is open; for closed proposals it understates
+  // turnout (the chain keeps no bonded total from when voting ended).
+  const open = proposal.value.status === 'PROPOSAL_STATUS_VOTING_PERIOD';
   processList.value = [
     { name: 'Turnout', value: turnout.value, class: 'bg-info' },
     { name: 'Yes', value: yes.value, class: 'bg-success' },
     { name: 'No', value: no.value, class: 'bg-error' },
     { name: 'No With Veto', value: veto.value, class: 'bg-red-800' },
     { name: 'Abstain', value: abstain.value, class: 'bg-warning' },
-  ];
+  ].filter((x) => open || x.name !== 'Turnout');
 });
 
 function showValidatorName(voter: string) {

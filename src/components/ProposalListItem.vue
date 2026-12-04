@@ -69,7 +69,7 @@ function metaItem(metadata: string | undefined): { title: string; summary: strin
             </div>
           </td>
           <td class="w-60">
-            <ProposalProcess :pool="staking.pool" :tally="item.final_tally_result"></ProposalProcess>
+            <ProposalProcess :pool="staking.pool" :tally="item.final_tally_result" :status="item.status"></ProposalProcess>
           </td>
           <td class="w-36">
             <div class="pl-4">
@@ -167,7 +167,7 @@ function metaItem(metadata: string | undefined): { title: string; summary: strin
         </div>
 
         <div>
-          <ProposalProcess :pool="staking.pool" :tally="item.final_tally_result"></ProposalProcess>
+          <ProposalProcess :pool="staking.pool" :tally="item.final_tally_result" :status="item.status"></ProposalProcess>
         </div>
 
         <div class="mt-4" v-if="statusMap?.[item?.status] === 'VOTING'">
