@@ -1,0 +1,42 @@
+{
+    "chain_name": "logchain",
+    "api": [
+        {
+            "address": "https://api.uselog.xyz",
+            "provider": "LOG Chain"
+        }
+    ],
+    "rpc": [
+        {
+            "address": "https://cosmos-rpc.uselog.xyz",
+            "provider": "LOG Chain"
+        }
+    ],
+    "sdk_version": "0.54.3",
+    "coin_type": "60",
+    "min_tx_fee": "1000000000",
+    "addr_prefix": "log",
+    "theme_color": "#18b9c5",
+    "logo": "https://uselog.xyz/assets/png/log-token-256.png",
+    "keplr_features": [
+        "eth-address-gen",
+        "eth-key-sign",
+        "eth-secp256k1-cosmos"
+    ],
+    "assets": [
+        {
+            "base": "alog",
+            "symbol": "LOG",
+            "exponent": "18",
+            "coingecko_id": "",
+            "logo": "https://uselog.xyz/assets/png/log-token-256.png"
+        },
+        {
+            "base": "ibc/14769705A983F0CFD52C8574DC283FAA69626BD371C18CCD0F60F1714B1790B8",
+            "symbol": "USDC",
+            "exponent": "6",
+            "coingecko_id": "usd-coin",
+            "logo": "https://swap.uselog.xyz/api/media/ab36eaa962e5b2de5af37fd8abf705bc048180eb2d20ddf20c2054175acbac19?size=256"
+        }
+    ]
+}
