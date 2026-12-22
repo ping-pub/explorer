@@ -696,3 +696,9 @@ function mapAmount(events: { type: string; attributes: { key: string; value: str
   </div>
   <div v-else class="text-no text-sm">{{ $t('account.error') }}</div>
 </template>
+
+<route>
+{
+  meta: { remountOnPathChange: true }
+}
+</route>

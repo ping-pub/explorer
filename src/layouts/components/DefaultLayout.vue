@@ -323,7 +323,7 @@ const show_ad = computed(() => {
         <AdBanner v-if="show_ad" />
         <RouterView v-slot="{ Component }">
           <Transition mode="out-in">
-            <Component :is="Component" />
+            <Component :is="Component" :key="$route.meta.remountOnPathChange ? $route.path : undefined" />
           </Transition>
         </RouterView>
       </div>
