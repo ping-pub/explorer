@@ -89,8 +89,9 @@ export class CosmosRestClient extends BaseRestClient<RequestRegistry> {
   async getBankBalances(address: string) {
     return this.request(this.registry.bank_balances_address, { address });
   }
-  async getBankDenomMetadata() {
-    return this.request(this.registry.bank_denoms_metadata, {});
+  async getBankDenomMetadata(page?: PageRequest) {
+    const query = page ? `?${page.toQueryString()}` : '';
+    return this.request(this.registry.bank_denoms_metadata, {}, query);
   }
   async getBankSupply(page?: PageRequest) {
     if (!page) page = new PageRequest();
